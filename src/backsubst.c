@@ -5,18 +5,24 @@
  * Zwraca 2 - błąd nieprawidłowych rozmiarów macierzy
  */
 int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
-				/**
-				 * Tutaj należy umieścić właściwą implemntację.
-				 */
+    int i, j, k;
+    double sum;
 
-				/* To ponizej jest przepisaniem b do x. Nalezy to poprawic! */
+    if (mat->r != mat->c || b->r != mat->r || x->r != mat->c || x->c != b->c)
+        return 2;
 
-				int i;
-				for (i =0; i < x->r; i++) {
-								x->data[i][0] = b->data[i][0];
-				}
+    for (k = 0; k < x->c; k++) {
+        for (i = x->r - 1; i >= 0; i--) {
+            if (mat->data[i][i] == 0.0)
+                return 1;
 
-				return 0;
+            sum = b->data[i][k];
+            for (j = i + 1; j < mat->c; j++)
+                sum -= mat->data[i][j] * x->data[j][k];
+
+            x->data[i][k] = sum / mat->data[i][i];
+        }
+    }
+
+    return 0;
 }
-
-
